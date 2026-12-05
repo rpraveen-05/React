@@ -1,0 +1,35 @@
+if(!Products)
+   {
+    return(
+        <>
+        {!error && <h1>Loding...</h1>}
+       {error && <h1>{error}</h1>}
+        </>
+    )
+   }
+
+    -- mapping
+   
+    const Productitem =Products.map((product) =>
+        <Product
+            key={product.id}
+            id={product.id}
+            img={product.img}
+            name={product.name}
+            price={product.price}
+            rating={product.rating}
+            deletes={Delete}            
+            />
+    );
+
+    return (
+        <>
+            {Productitem}
+        </>
+    );
+}
+
+export default ProductList;
+
+
+// npx json-server --watch data/dummy.json --port 3000 --static ./data
