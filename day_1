@@ -1,0 +1,32 @@
+import { useState } from "react";
+
+function Product(props) {
+
+   const[buy, setbuy]=useState(props.price);
+
+    function buys(dis)
+    {
+        setbuy(buy+dis)       
+    }
+    
+
+    return (
+        <div className="card">
+
+            <img src={props.img} alt={props.name} />
+
+            <h4> product Name : {props.name}</h4>
+
+            <h5>${buy}</h5>
+
+            <h6>{props.rating}</h6>
+
+            <button onClick={()=>buys(20)}>buy</button>
+
+            <button onClick={()=> props.deletes(props.id)}>Delete</button> 
+           
+        </div>
+    );
+}
+
+export default Product;
