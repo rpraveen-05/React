@@ -1,0 +1,7 @@
+ <button onClick={()=> props.deletes(props.id)}>Delete</button> 
+
+
+   function Delete(id){
+        const newProduct=Products.filter((Product)=>Product.id!=id)
+        setProducts(newProduct);
+    }
