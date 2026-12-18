@@ -1,0 +1,21 @@
+import { createContext, useEffect, useState } from "react";
+
+export const datacontext = createContext();
+
+const data="datadta";                                                      // export data
+
+ <datacontext.Provider value={data}>
+       <Login />
+  </datacontext.Provider>
+
+
+// import data
+
+import { useContext, useState } from "react";
+import { datacontext } from "./Home";
+
+
+const data =useContext(datacontext);
+
+
+<h2>{data}</h2>
