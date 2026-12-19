@@ -1,0 +1,26 @@
+import { useContext, useEffect, useRef, useState } from "react";
+
+
+ let refcount=useRef(0);
+
+
+function inc(){
+        // setcount(precount => precount + 1);
+        // console.log(refcount);
+        refcount.current += 1;
+    }
+
+
+
+ useEffect(()=>{
+        console.log(refcount);
+
+    });
+
+
+
+ <h3 className="m-5">{count}</h3>
+
+        <p className="btn btn-danger" onClick={inc}>UP</p>
+
+<button className="btn btn-secondary" onClick={()=>{setcount(refcount.current)}}>update</button>
