@@ -1,0 +1,49 @@
+import { createContext, useEffect, useState } from "react";
+
+ const navi = useNavigate();
+
+     // home.jsx                                                                                                                       // main.jsx
+                                                                                                                        {
+                                                                                                                            path:"/post/:id",
+                                                                                                                            element:<Post/>
+                                                                                                                          }
+<div key={post.id} className="card m-3" style={{width: "18rem"}} onClick={()=>{navi("/post/"+post.id)}}>
+      <div className="card-body">
+        <h5 className="card-title">{post.title}</h5
+      </div>
+</div>
+
+
+//post.jsx
+
+
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+
+function Post(){
+
+    const {id} = useParams();
+
+    const [port,setport]=useState(null);
+
+    fetch("http://localhost:3000/posts/"+id)
+    .then(response =>{return response.json()})
+    .then(data =>{setport(data)})
+    .catch(error =>{setport(error)})
+
+    return(
+            <div>
+                {port && <div className="container m-5">
+                    post : {id}
+                <h2>{port.title}</h2>
+                <h4>{port.content}</h4>
+
+                <Link className="btn btn-secondary" to="/">Home</Link>
+                </div>}
+            </div>
+
+            
+    );
+}
+
+export default Post;
