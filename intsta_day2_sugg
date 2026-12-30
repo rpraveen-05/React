@@ -1,0 +1,71 @@
+import { useEffect, useState } from 'react'
+
+function Suggection() {
+
+    const [profile,setprofile]=useState(null);
+
+    const [sugg,setsugg]=useState([]);
+
+
+    useEffect(()=>{
+          fetch("http://localhost:3000/profile")
+          .then(response => {return response.json();})
+          .then(data => setprofile(data))
+          .catch(err => console.log(err.message))
+    },[]);
+
+    useEffect(()=>{
+          fetch("http://localhost:3000/suggection")
+          .then(res => {return res.json();})
+          .then(data => setsugg(data))
+          .catch(err => setsugg(err.message));
+    },[]);
+
+
+
+  return (
+  <>
+   <div>
+      <div className='sugg w-75 m-4'>
+              {profile ?  
+            <div className='d-flex'>
+              <img className='dp rounded-circle gap-3' src={profile.userPic} alt="" />
+              <h5 className='dp-text'>{profile.username}</h5>
+              <p className='ms-auto text-primary'>Switch</p>
+            </div>
+      : <p>Loding</p>}
+
+          <div className='d-flex my-3'>
+            <p>Suggection for you</p>
+            <b className='ms-auto'>sell all</b>
+          </div>
+
+          {sugg.length > 0 ? ( 
+            <div>
+             {sugg.map((suggs)=>(
+              <div className='my-3' key={suggs.id}>
+                <div className='d-flex'>
+                    <img className='dp rounded-circle gap-3' src={suggs.userPic} alt="" />
+                    <h5>{suggs.username}</h5>
+                    <p className='text-primary ms-auto'>Follow</p>
+
+                </div>
+               </div>
+              ))}  
+          </div>    
+           ) : (
+              <div>
+                   <p>Loding Suggection</p>
+            </div>
+            )
+        }
+
+       
+
+      </div>
+    </div>
+  </>
+  )
+}
+
+export default Suggection;
